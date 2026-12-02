@@ -22,8 +22,13 @@ run evidence remain local.
 
 The installed numerical package is organized under `src/windowed_cusum/`:
 `detector`, `stand`, `evaluation` and `benchmarks`. See [the source guide](../src/README.md).
-The old W36/B20 command-line entries are archived locally and are no longer
-installed or exported. The current entry is `scripts/run_current_pipeline.py`.
+The old installed W36/B20 CLI is retired. Selected B20 and FC001 research drivers
+remain public because comparator experiments import them; they require the
+private inputs described in [the release guide](../docs/PUBLIC_RELEASE.md).
+The current application entry is `scripts/run_current_pipeline.py`.
 
 Other author-workflow and review scripts may require private inputs and are not
 all included in the public allowlist. Do not add archives to `PYTHONPATH`.
+
+[Repository layout and script relationships](../docs/REPOSITORY_GUIDE.md)
+explains file ownership, the current call chain and test boundaries.

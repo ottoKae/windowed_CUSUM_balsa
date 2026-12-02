@@ -89,6 +89,11 @@ the retained `runs/pixelwise_20260914_v1/inputs/` and `cusum_transfer/` records.
 Receipt keys retain their original absolute paths; the loader translates the
 relocated path for lookup while checking the bytes at the new location.
 This does not make the frozen receipts portable between machines.
+Full legacy reuse also checks the former author-root `archive_manifest.json`
+and frozen code/cache identities. That root manifest is absent from the current
+layout, so the retained pixelwise archive alone does not make the old FC001
+`--stage run` path runnable. The path-translation regression test does not certify
+full legacy replay. Use the current pipeline for supplied-data execution.
 The detector comparison in
 `tooling/diagnostics/detector-tda-benchmark-20261109/local.py` also requires the
 retained `archives/stand_workflow_20260914/src/lr_cusum/` frozen sources and

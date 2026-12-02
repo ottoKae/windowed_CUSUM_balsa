@@ -4,7 +4,11 @@ The public export contains selected tests whose implementation dependencies are
 included. These cover the real temporal relation and assembly functions, TDA
 over synthetic tables, STP source conservation and cached-prefix RNG behavior,
 and release selection/verification. Additional author-workflow tests in the local repository
-may need private data or GUI dependencies and are not all exported.
+are kept in `tests/research/`. They may need private data, GUI dependencies or
+retired APIs and are not exported. Default pytest recursion excludes that
+directory through `pyproject.toml`; select an individual file explicitly to
+run it in the corresponding experiment environment. Do not collect unrelated
+historical experiments together: their generic imports can collide.
 
 From a clean public checkout with Python 3.12:
 

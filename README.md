@@ -140,6 +140,7 @@ Stands with insufficient observations retain their observation status. Interpret
 | Entry | Contents |
 |---|---|
 | [Algorithm guide](docs/ALGORITHM.md) · [Source guide](src/README.md) | Definitions and implementation entry points for the detector, TDA and STP |
+| [Repository layout](docs/REPOSITORY_GUIDE.md) | Folder responsibilities, script dependencies and public/research test boundaries |
 | [Running and reproducing](docs/REPRODUCIBILITY.md) | Input formats, evaluation rules, replay and tests |
 | [Experiment index](scripts/experiments/README.md) | Component ablation, configuration sensitivity and benchmark methods |
 | [Result tables](results/README.md) | Aggregate paper results and their sources |

@@ -46,3 +46,7 @@ license-files = ["LICENSE", "docs/third_party/*LICENSE.txt"]
 where = ["src"]
 include = ["windowed_cusum", "windowed_cusum.*"]
 exclude = ["archive", "archive.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".*", "build", "dist", "archive", "research"]

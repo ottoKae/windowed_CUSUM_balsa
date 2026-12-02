@@ -14,6 +14,9 @@ def main():
     lines += [f"!/{name}/" for name in sorted(parents, key=lambda p: (p.count('/'), p))]
     lines += [f"!/{name}" for name in sorted(sources)]
     lines += ["!/PUBLIC_FILES.json"]
+    lines += ["", "# Local artifacts and research-only tests stay excluded even beneath allowed parents.",
+              "/.test-tmp/", "/.pytest_cache/", "/dist/", "/archive/", "/runs/",
+              "/src/archive/", "/data/local/", "/tests/research/", "**/__pycache__/", "*.py[cod]"]
     (ROOT / ".gitignore").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
 
 

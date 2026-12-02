@@ -1,48 +1,89 @@
-# What belongs where
+# Repository layout and script relationships
 
-The public repository contains the method, its tests, the paper and compact result tables. Large numerical data are distributed through [Zenodo](https://doi.org/10.5281/zenodo.24223182). The author's workspace also holds earlier experiments and source imagery; a public checkout does not include those folders.
+This repository contains a numerical package, runnable entry points, paper
+experiments and local research evidence. The public snapshot is selected by
+`configs/public_export.json`; a directory's presence in the author workspace
+does not mean it belongs in GitHub.
 
-## Keep and publish
+## Where files belong
 
-| Location | Purpose |
+| Directory | Responsibility |
 |---|---|
-| `src/windowed_cusum/` | Current numerical package: detector, stand aggregation, evaluation, benchmarks |
-| `scripts/`, selected `tooling/diagnostics/` and `analysis/workflows/` files | Pipeline, experiment and figure implementations |
-| `configs/` | Settings, experiment catalogue and dependency versions |
-| `tests/`, `data/demo/`, `data/schemas/` | Reusable tests, synthetic examples and format descriptions |
-| `results/summary/` | Current paper's 22 aggregate tables and their sources |
-| `dataset/` | Documentation and citation for the Zenodo deposit |
-| `manuscript_JAG/` | Current TeX, bibliography, readable PDFs and seven final figures |
-| `provenance/`, selected `docs/` | Figure bindings, source credits and use instructions |
+| `src/windowed_cusum/` | Installed numerical code, grouped into detector, stand, evaluation and benchmarks |
+| `scripts/` | Current user entry point and retained comparator/replay drivers |
+| `scripts/experiments/` | Supplied-table evaluation, published-result checks and experiment index |
+| `scripts/figures/`, `analysis/workflows/` | Figure builders and the helpers required by the seven approved figures |
+| `tooling/diagnostics/` | Dated research implementations, including active detector/TDA adapters |
+| `tooling/release/` | Export, verification and release preparation |
+| `tooling/catalogs/` | Generators for figure/source provenance indexes |
+| `tests/` | Public regression tests; the default pytest collection |
+| `tests/research/` | Local author tests, run individually in their experiment environment; excluded by default |
+| `configs/` | Maintained method, experiment and public-export settings |
+| `docs/` | User, developer and reproduction guides |
+| `results/summary/` | Reviewed aggregate tables included in the public snapshot |
+| `data/demo/`, `data/schemas/` | Synthetic examples and input contracts |
+| `dataset/` | Data-release guides and reproducibility notes |
+| `manuscript_JAG/`, `provenance/` | Paper sources, approved figures and their provenance |
+| `runs/`, `data/local/`, `archive/` | Local outputs, private inputs and retained historical evidence |
+| `deliverables/`, `.qa/`, `presentations/` | Local delivery/review material; assess contents before cleanup |
+| `.test-tmp/<run-id>/` | Disposable output from one test run |
+| `dist/` | Local release candidates and the isolated publication checkout |
 
-Dated filenames are not a reason to archive code. Some helpers still supply TDA assembly, STP and figure rendering. Their original paths remain in use and are recorded in the [algorithm](ALGORITHM.md), [experiment](../scripts/experiments/README.md) and [figure](FIGURES.md) indexes.
+Keep new reusable numerical logic in the package and new public commands in
+`scripts/`. A one-off experiment helper belongs in its existing dated tooling
+directory. Do not add another top-level folder for a single helper.
 
-## Keep locally and ignore
+Some local data directories are links into shared stores. Moving or deleting
+their targets is a separate data-maintenance operation.
 
-| Location in the author workspace | Why it is retained |
-|---|---|
-| `src/archive/`, `archive/`, `manuscript_JAG/archive/` | Retired implementations, old builds and earlier manuscripts |
-| Unlisted `data/` folders | Downloaded arrays, source imagery, extraction caches and private records |
-| `runs/`, unlisted `results/` folders | Detailed computation outputs, frozen ledgers and earlier experiment results |
-| Unlisted `docs/`, `tooling/`, `tests/` files | Historical plans, diagnostics and tests for retired workflows |
-| `deliverables/`, `dist/` | Earlier delivery packages, release snapshots and the isolated publication checkout |
-| `.qa/`, `.hallmark/`, local editor/service settings | Local review material and environment configuration |
+## Current execution chain
 
-Keep frozen inputs and evidence where recorded scripts expect them. Do not move a historical result merely to make the root directory look smaller. New acceptance reports belong in an ignored `data/private/<review-name>/` directory; new test scratch data belong in `.test-tmp/<run-id>/`.
-
-## Delete only disposable products
-
-Completed pytest working directories containing generated fixtures, Python bytecode caches and superseded synthetic demo outputs can be removed once their checks have finished. Keep test source files, intentional demo inputs and test expectations. A file containing `test`, `review` or `tmp` in its name may still be scientific evidence.
-
-Real-data parity reports and manual-review evidence found inside a temporary directory should be preserved before cleanup. Active environments, uncertain folders and paths that cannot be read are left alone. Maintenance receipts record exactly what was removed or relocated.
-
-## How publication is controlled
-
-[`configs/public_export.json`](../configs/public_export.json) selects files individually. The generated `.gitignore` ignores everything else, including newly downloaded data and future temporary outputs. Update the selection first, then run:
-
-```sh
-python tooling/release/update_public_ignore.py
-python tooling/release/export_public.py --output dist/public-review
+```mermaid
+flowchart TD
+    A[run_current_pipeline.py] --> B[detector_engine.py: first-post W36]
+    B --> C[windowed_cusum.detector numerical functions]
+    A --> D[tda.py: aggregate_frames]
+    D --> E[episode relations and assembly helpers]
+    A --> F[windowed_cusum.stand.star_segmentation]
+    A --> G[Optional stp.py frozen replay]
+    H[evaluate_reports.py] --> I[catalogue evaluation helpers]
+    J[check_published_results.py] --> K[results/summary tables]
 ```
 
-Use a new output directory. Inspect and test that clean snapshot before publishing it. Ignore rules do not remove already tracked files or old Git history; the author workspace's full Git history is not used as the public release. See [publication instructions](PUBLIC_RELEASE.md) and [data/privacy boundaries](PRIVACY.md).
+The exact paths and data contracts are in [ALGORITHM.md](ALGORITHM.md).
+[The experiment index](../scripts/experiments/README.md) maps paper results to
+the original implementations; [FIGURES.md](FIGURES.md) maps approved figures
+to their builders and inputs. Different builder versions can be imported by
+the final renderer, so an old-looking filename is not proof of dead code.
+
+The active adapters remain at their dated paths because imports, tests and
+frozen provenance bind to them. This organization does not introduce wrapper
+modules or copy their numerical implementations into a second location.
+
+## Test and ignore boundaries
+
+Run `python -m pytest` or `python -m pytest tests` with the environment and
+temporary-directory options in [tests/README.md](../tests/README.md).
+`pyproject.toml` excludes `tests/research/` from normal recursion. Select an
+individual research test file explicitly when its original inputs and
+dependencies are available; unrelated historical experiments can import
+conflicting module names such as `run` and `common`.
+
+Frozen reports retain their original test paths. For a research test referenced
+as `tests/test_name.py`, its current location is `tests/research/test_name.py`.
+Current script references and test-root expressions were updated; historical
+reports and their recorded results were preserved.
+
+Do not delete a regression test merely because it needs private data or a
+retired API. Keep its historical role separate from the supported public suite.
+Disposable fixtures and unused test environments can be removed after checking
+their exact paths, link boundaries and active use. Acceptance records and human
+review evidence are not test debris.
+
+The default-deny `.gitignore` is generated from `configs/public_export.json`.
+Its final exclusions cover local archives, run outputs, private data, research
+tests and Python caches. Update the selection and run
+`python tooling/release/update_public_ignore.py`; do not hand-edit the generated
+file. Ignore rules do not untrack existing Git files. Publication uses the
+isolated checkout and explicit staging described in
+[PUBLIC_RELEASE.md](PUBLIC_RELEASE.md), not the author's mixed historical index.

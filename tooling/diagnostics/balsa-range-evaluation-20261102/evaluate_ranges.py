@@ -280,7 +280,7 @@ def write_report(metrics, spans):
         "不得把改变评价规则产生的差值称为算法精度增益；并列结果见range_vs_point_pm3.csv。", "",
         "此评价可以判断已有标签是否被响应过程覆盖，不能确认实际作业起止、持续期或正确事件身份。"
         "跨度中位数低也不能掩盖少数很长的报告，因此同时提供P90、最大值和>12月比例。", "",
-        "## 交付与复现", "", "代码：tooling/diagnostics/balsa-range-evaluation-20261102/evaluate_ranges.py；测试在tests/test_episode_range_evaluation.py。"
+        "## 交付与复现", "", "代码：tooling/diagnostics/balsa-range-evaluation-20261102/evaluate_ranges.py；测试在tests/research/test_episode_range_evaluation.py。"
         "来源指纹、协议与执行证明为input_manifest.json、protocol_frozen.json、execution_receipt.json。旧v4.1结果、标签及TeX保持只读。", ""])
     (OUT / "RANGE_EVALUATION_REPORT_ZH.md").write_text(text, encoding="utf-8")
 

@@ -394,7 +394,7 @@ def verify():
         baseline_signature=signature["signature"],full_VH_trace_rows=len(trace),all_accepted_firstpost_and_Q_verified=True,
         all_VH_band_seeds_verified=True,all_p_and_refinement_verified=True,all_nodes_fixed_N_and_conserved=True,
         complete_pair_partition_verified=True,methods=counts,baseline_recall_reproduced=True,
-        pytest_file="tests/test_results_ablation_polarization.py",pytest_tests_passed=5,
+        pytest_file="tests/research/test_results_ablation_polarization.py",pytest_tests_passed=5,
         detection_runner_snapshot="detection_source/run_polarization.py",
         finalization_change="normalize mixed Timestamp/ISO-string date columns before Parquet serialization; no detection changes",
         output_receipt_sha256=sha(OUT/"receipt.json"))

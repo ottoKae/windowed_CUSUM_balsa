@@ -56,8 +56,9 @@ the worker process. This is the existing process-local adapter used by the
 production workflow; it should not be mixed with historical detector calls in
 the same process when comparing date conventions.
 
-The former `windowed-cusum paper` CLI and B20 replay entries are archived
-locally and are not installed or exported. Use `scripts/run_current_pipeline.py`
+The former `windowed-cusum paper` CLI is retired. Selected B20/FC001 replay
+drivers remain as comparator dependencies, with local-input requirements in
+[PUBLIC_RELEASE.md](PUBLIC_RELEASE.md). Use `scripts/run_current_pipeline.py`
 for the current workflow. Numerical modules are grouped in
 [`src/windowed_cusum/`](../src/README.md).
 

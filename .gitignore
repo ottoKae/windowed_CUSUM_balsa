@@ -332,3 +332,15 @@
 !/tooling/release/update_public_ignore.py
 !/tooling/release/verify_dataset_v1.py
 !/PUBLIC_FILES.json
+
+# Local artifacts and research-only tests stay excluded even beneath allowed parents.
+/.test-tmp/
+/.pytest_cache/
+/dist/
+/archive/
+/runs/
+/src/archive/
+/data/local/
+/tests/research/
+**/__pycache__/
+*.py[cod]

@@ -140,6 +140,7 @@ python scripts/run_current_pipeline.py --input-dir data/local/my_inputs --output
 | 入口 | 内容 |
 |---|---|
 | [算法说明](docs/ALGORITHM.md) · [源码导航](src/README.md) | Detector、TDA、STP 的定义与实现入口 |
+| [仓库目录与脚本关系](docs/REPOSITORY_GUIDE.md) | 文件夹职责、调用关系及公开测试／研究测试边界 |
 | [运行与复现](docs/REPRODUCIBILITY.md) | 输入格式、评价规则、重放与测试 |
 | [实验索引](scripts/experiments/README.md) | 组件消融、参数敏感性与对照方法 |
 | [结果表](results/README.md) | 论文汇总结果及来源 |
