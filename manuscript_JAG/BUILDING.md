@@ -1,7 +1,6 @@
 # Compile this manuscript in VS Code
 
-Open `../JAG-manuscript.code-workspace` with **File > Open Workspace from File**.
-Alternatively, open this `manuscript_JAG` directory itself as the folder.
+Open this `manuscript_JAG` directory directly with **File > Open Folder**.
 Opening an ancestor directory does not activate the nested `.vscode` settings.
 LaTeX Workshop is already installed on the current workstation.
 

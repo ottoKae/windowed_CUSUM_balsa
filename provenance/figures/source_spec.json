@@ -269,7 +269,7 @@
       "missing_paths": []
     },
     "fig06_stand_harvest_histories.pdf": {
-      "role": "Figure 6: pixelwise detections, complete TDA histories and STP patterns in three stand neighbourhoods",
+      "role": "Figure 7: pixelwise detections, complete TDA histories and STP patterns in three stand neighbourhoods",
       "version": "Approved v19, 180 x 150 mm; neighbourhoods 716/22405/22301, 15 stands and 34 TDA parents; right maps retain 14 whole reports with actual 2024 detections, 17 STP groups, 435 contributing pixels",
       "builders": [
         "scripts/figures/build_harvest_stand_histories_2024_reports.py"
@@ -334,8 +334,8 @@
       "missing_paths": []
     },
     "fig07_national_harvest_patterns.pdf": {
-      "role": "National harvest frequency, recurrence and climate context",
-      "version": "Approved v17, 2026-11-13; 6303 TDA parents and 3372 first-detection-to-first-detection intervals; (c) climate distributions, (d) quarterly counts.",
+      "role": "Figure 6: national harvest frequency, recurrence and climate context",
+      "version": "Approved v13, 2026-11-16; 180 x 134 mm; climate legend with white background, hex symbols and matching text colors; 6303 TDA parents and 3372 first-detection-to-first-detection intervals; statistical values unchanged.",
       "builders": [
         "scripts/figures/build_national_harvest_context_cantons.py"
       ],
@@ -356,18 +356,22 @@
         "data/local/paper_v1/admin/cultural",
         "data/local/paper_v1/context/administrative_climate_20261112/admin/inec_cantons_2020.parquet",
         "data/local/paper_v1/context/administrative_climate_20261112/climate/kg_1991_2020_ecuador.tif",
-        "runs/figures/harvest_context_20261113_v17_final/source_data"
+        "runs/figures/harvest_context_20261116_v13_climate_background_preview/source_data"
       ],
       "receipts": [
-        "runs/figures/harvest_context_20261113_v17_final/qa_summary.json",
-        "runs/figures/harvest_context_20261113_v17_final/acceptance.json",
+        "runs/figures/harvest_context_20261116_v13_climate_background_preview/qa_summary.json",
+        "runs/figures/harvest_context_20261116_v13_climate_background_preview/acceptance.json",
         "data/local/paper_v1/context/administrative_climate_20261112/sources_manifest.json"
       ],
       "candidate_outputs": [
-        "runs/figures/harvest_context_20261113_v17_final/national_harvest_context.pdf"
+        "runs/figures/harvest_context_20261116_v13_climate_background_preview/national_harvest_context.pdf"
       ],
-      "rebuild_command": "python -X utf8 scripts/figures/build_national_harvest_context_cantons.py",
-      "rebuild_status": "Final PDF hash verified against installed manuscript asset. Generator reads frozen products and writes v17 outputs without changing TeX or running detection. Copy national_harvest_context.pdf to manuscript_JAG/figures/fig07_national_harvest_patterns.pdf after checking a new render. Do not remove earlier source_data directories used as inputs.",
+      "receipt_output_hash": {
+        "path": "runs/figures/harvest_context_20261116_v13_climate_background_preview/acceptance.json",
+        "keys": ["sha256"]
+      },
+      "rebuild_command": "python -X utf8 scripts/figures/build_national_harvest_context_cantons.py --number-cantons --output-dir runs/figures/national_harvest_context_rebuild",
+      "rebuild_status": "Current manuscript PDF matches the user-approved v13 output and its acceptance hash. Generator reads frozen products; render into a new output directory without changing TeX or running detection. This audit did not rerender. Copy national_harvest_context.pdf to manuscript_JAG/figures/fig07_national_harvest_patterns.pdf only after approving a new render. Earlier source_data directories remain active inputs.",
       "rights": "Derived restricted stand inventory; administrative and climate source attribution is retained in sources_manifest.json.",
       "protected_pdf_inputs": []
     }

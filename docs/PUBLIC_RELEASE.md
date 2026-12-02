@@ -53,6 +53,28 @@ chain on invented data; it does not reproduce real-data study results.
 CI uses the selected tests and this demonstration; local checks
 do not imply that hosted CI has run.
 
+## Update a public checkout
+
+After reviewing edits, regenerate the manifest from the public paths:
+
+```sh
+python tooling/release/export_public.py --refresh-manifest .
+python tooling/release/export_public.py --verify .
+```
+
+This reads `configs/public_export.json` from the specified checkout and uses its
+destination keys. It does not require the author-side source paths, export a
+second copy, or add unlisted files. Content screening and approved PDF/binary
+hash checks must pass before the old manifest is replaced.
+
+When adding or removing files, update the `files` selection first, then regenerate
+`.gitignore` with `python tooling/release/update_public_ignore.py`. Use `git rm`
+for removed tracked files, refresh the manifest, and stage the intended changes
+before the final `--verify` check. Include the generated `.gitignore` and
+`PUBLIC_FILES.json` in the commit. Update approved PDF/binary hashes only after
+reviewing those assets. The author-workspace `--output` operation continues to
+use the original source mappings when preparing a new public snapshot.
+
 ## Manuscript and figures
 
 Read `manuscript_JAG/main.pdf` and `manuscript_JAG/supplementary.pdf` directly.

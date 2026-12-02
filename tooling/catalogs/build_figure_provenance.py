@@ -66,12 +66,16 @@ def write_csv(name: str, rows: list[dict], directory: Path = OUT) -> None:
 
 
 def main() -> None:
-    protected = [MANUSCRIPT / "main.tex", MANUSCRIPT / "supplementary.tex"] + sorted((MANUSCRIPT / "sections").glob("*.tex")) + sorted((MANUSCRIPT / "figures").glob("*.pdf"))
+    # Author workspaces use a standalone supplement directory; public snapshots
+    # retain the earlier root-level supplement path.
+    supplement = "supplementary.tex" if (MANUSCRIPT / "supplementary.tex").is_file() else "supplementary/supplementary.tex"
+    entries = ("main.tex", supplement)
+    protected = [MANUSCRIPT / entry for entry in entries] + sorted((MANUSCRIPT / "sections").glob("*.tex")) + sorted((MANUSCRIPT / "figures").glob("*.pdf"))
     before = {relative(p): sha(p) for p in protected}
     specs = json.loads((OUT / "source_spec.json").read_text(encoding="utf-8"))["figures"]
     bindings, dependencies, details = [], [], []
     per_entry = {}
-    for entry in ("main.tex", "supplementary.tex"):
+    for entry in entries:
         entry_rows = uses(MANUSCRIPT / entry, entry)
         per_entry[entry] = len(entry_rows)
         for order, row in enumerate(entry_rows, 1):
@@ -96,7 +100,7 @@ def main() -> None:
             details.append({**record, "receipt_output_hash_verified": receipt_match,
                             "dependencies": [d for d in dependencies if d["asset"] == row["asset"]]})
     assert len(bindings) == 7 and len({b["asset"] for b in bindings}) == 7
-    assert per_entry == {"main.tex": 7, "supplementary.tex": 0}
+    assert per_entry == {"main.tex": 7, supplement: 0}
     assert {relative(p): sha(p) for p in protected} == before, "Manuscript changed during read-only indexing; rerun against the updated version."
     assert not any(re.search(r"(?:[A-Za-z]:[/\\]|/Users/)", str(d)) for d in dependencies)
     write_csv("figure_bindings.csv", bindings)
@@ -125,7 +129,7 @@ def main() -> None:
     index_dir = MANUSCRIPT / "figure_sources"
     index_rows, lines = [], [
         "# 主稿七幅定稿图索引", "",
-        "按主稿实际引用顺序编号。PDF 重命名不改变图像内容；脚本和数据保持原位置。",
+        "按主稿实际引用顺序编号。PDF 保留既有文件名，文件名前缀不一定等于论文图号；脚本和数据保持原位置。",
         "本索引由 `tooling/catalogs/build_figure_provenance.py` 生成，源配置为 `provenance/figures/source_spec.json`。", "",
         "公开版本包含定稿 PDF 和绘图脚本；原始影像、可编辑图稿及运行记录只保留在作者环境。下面相应的本地链接不代表这些资料已公开。", "",
         "| 图号 | 定稿 PDF | 绘图入口 |", "|---|---|---|",

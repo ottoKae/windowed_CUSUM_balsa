@@ -1,11 +1,12 @@
 # Seven-figure manuscript provenance
 
-The current `manuscript_JAG/main.tex` includes seven PDF figures, named
-`fig01_...pdf` through `fig07_...pdf` in manuscript order. The supplementary
-entry currently contains no graphics.
+The current `manuscript_JAG/main.tex` includes seven PDF figures. Historical
+filenames remain unchanged: Figure 6 uses `fig07_national_harvest_patterns.pdf`
+and Figure 7 uses `fig06_stand_harvest_histories.pdf`. The supplementary entry
+currently contains no graphics.
 
 For links to final PDFs, Python renderers, editable layouts, source data and
-commands, open [FIGURE_INDEX_ZH.md](../../docs/FIGURES.md).
+commands, open the [figure index](../../docs/FIGURES.md).
 The index preserves the actual source paths. Links to raw inputs, editable
 layouts and execution receipts are usable in the author environment; those
 materials are not included in the public snapshot.

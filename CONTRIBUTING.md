@@ -20,9 +20,23 @@ python tooling/release/export_public.py --verify .
 ```
 
 `PUBLIC_FILES.json` records exact exported bytes. `.gitattributes` preserves these
-bytes across Git checkouts. When changing a public file, update its SHA-256 entry
-in the manifest after reviewing the change; add or remove entries with the files.
-Do not disable the check or treat a matching hash as a license clearance.
+bytes across Git checkouts. After reviewing a public-file change, regenerate the
+manifest with the existing tool rather than editing hashes by hand:
+
+```sh
+python tooling/release/export_public.py --refresh-manifest .
+python tooling/release/export_public.py --verify .
+```
+
+For additions or removals, update the destination keys in `configs/public_export.json`
+first, then run `python tooling/release/update_public_ignore.py` before refreshing.
+Use `git rm -- path/to/removed-file` for a previously tracked file; removing its
+selection or ignore rule alone does not remove it from Git. Stage the intended
+changes, including generated `.gitignore` and `PUBLIC_FILES.json`, and verify again.
+The refresh command reads the selected paths in this public checkout, so the
+author's original source mappings are not required. Unlisted files are not added.
+Changed PDFs or approved binaries still require reviewed hashes in the selection.
+Do not disable these checks or treat a matching hash as a license clearance.
 
 Original code is MIT; study aggregates have the separate terms in `DATA_LICENSE`.
 Third-party code retains its own notices. Cite the software using `CITATION.cff`;

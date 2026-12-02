@@ -12,8 +12,8 @@ document styles and seven final figure PDFs were preserved unchanged.
 - [figures/](figures/): the seven final PDFs, named `fig01` through `fig07`.
 - [Figure source index](../docs/FIGURES.md): plotting scripts, frozen data, editable artwork and rebuild commands.
 
-Open [JAG-manuscript.code-workspace](../JAG-manuscript.code-workspace) to work
-in VS Code. See [BUILDING.md](BUILDING.md) for the existing compilation workflow.
+Open this `manuscript_JAG` directory directly in VS Code.
+See [BUILDING.md](BUILDING.md) for the existing compilation workflow.
 From this directory, run `./build_latex.ps1 -Fast`; the resulting `main.pdf`
 stays beside `main.tex`. The next build recreates removed compiler intermediates.
 The current `main.bbl` is retained for submission preparation.

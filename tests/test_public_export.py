@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 import pytest
 
@@ -117,3 +118,50 @@ def test_git_checkout_rejects_unlisted_tracked_files_but_allows_local_outputs(tm
     subprocess.run(["git", "-C", str(output), "add", "local_output.txt"], check=True)
     with pytest.raises(ValueError, match="Tracked files outside public manifest"):
         module.verify(output)
+
+
+def test_refresh_cli_uses_public_paths_and_explicit_additions_and_removals(tmp_path):
+    source = tmp_path / "author-notes.md"
+    source.write_text("original public text", encoding="utf-8")
+    (tmp_path / "old.md").write_text("retired", encoding="utf-8")
+    config = {"files": {"README.md": "author-notes.md", "old.md": "old.md",
+                        "configs/public_export.json": "config.json"}}
+    (tmp_path / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    output = tmp_path / "dist/public"
+    module.export(tmp_path, output, config)
+    source.unlink()
+    (output / "README.md").write_text("updated public text", encoding="utf-8")
+    (output / "new.md").write_text("new public text", encoding="utf-8")
+    (output / "unlisted.md").write_text("local only", encoding="utf-8")
+    (output / "old.md").unlink()
+    del config["files"]["old.md"]
+    config["files"]["new.md"] = "absent-author-source.md"
+    (output / "configs/public_export.json").write_text(json.dumps(config), encoding="utf-8")
+
+    result = subprocess.run([sys.executable, module.__file__, "--refresh-manifest", str(output)],
+                            check=True, capture_output=True, text=True)
+    assert json.loads(result.stdout)["manifest_refreshed"] is True
+    manifest = json.loads((output / "PUBLIC_FILES.json").read_text(encoding="utf-8"))
+    assert set(manifest) == {"README.md", "new.md", "configs/public_export.json"}
+    assert module.verify(output)["manifest_verified"] is True
+
+
+@pytest.mark.parametrize("name,initial,changed,approval,reason", [
+    ("README.md", b"public", b"ghp_" + b"a" * 30, None, "credential-like content"),
+    ("figure.pdf", b"%PDF-1.4\nfixture\xff", b"%PDF-1.4\nchanged\xff", "approved_pdfs", "PDF not approved"),
+    ("preview.png", b"\x89PNG\r\n\x1a\nfixture", b"\x89PNG\r\n\x1a\nchanged", "approved_binaries", "Binary not approved"),
+])
+def test_failed_refresh_preserves_previous_manifest(tmp_path, name, initial, changed, approval, reason):
+    (tmp_path / name).write_bytes(initial)
+    config = {"files": {name: name, "configs/public_export.json": "config.json"}}
+    if approval:
+        config[approval] = {name: hashlib.sha256(initial).hexdigest()}
+    (tmp_path / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    output = tmp_path / "dist/public"
+    module.export(tmp_path, output, config)
+    previous = (output / "PUBLIC_FILES.json").read_bytes()
+    (output / name).write_bytes(changed)
+
+    with pytest.raises(ValueError, match=reason):
+        module.refresh_manifest(output)
+    assert (output / "PUBLIC_FILES.json").read_bytes() == previous

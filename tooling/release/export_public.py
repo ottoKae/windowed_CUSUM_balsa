@@ -1,4 +1,4 @@
-"""Export explicitly allowlisted files into a new, clean GitHub candidate directory."""
+"""Export selected public files, refresh their manifest, or verify a public checkout."""
 from __future__ import annotations
 
 import argparse
@@ -140,15 +140,36 @@ def verify(directory: Path) -> dict:
     return {"file_count": len(files), "manifest_verified": True, "privacy_findings": findings}
 
 
+def refresh_manifest(directory: Path) -> dict:
+    """Refresh selected public paths without the author's source mappings."""
+    directory = directory.resolve()
+    config = json.loads((directory / "configs/public_export.json").read_text(encoding="utf-8"))
+    files = collect_files(directory, {"files": {name: name for name in config["files"]}})
+    findings = privacy_findings(files, approved_pdfs=config.get("approved_pdfs", {}),
+                               approved_binaries=config.get("approved_binaries", {}))
+    if findings:
+        raise ValueError("Manifest refresh blocked; file names and categories only: " + json.dumps(findings))
+    manifest = {name: hashlib.sha256(path.read_bytes()).hexdigest()
+                for name, path in sorted(files.items())}
+    (directory / "PUBLIC_FILES.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return {"file_count": len(manifest), "directory": directory.as_posix(),
+            "manifest_refreshed": True, "privacy_findings": findings}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     operation = parser.add_mutually_exclusive_group(required=True)
     operation.add_argument("--output", type=Path, help="New author-workspace directory beneath dist; never overwrite an earlier export")
     operation.add_argument("--verify", type=Path, metavar="DIRECTORY", help="Verify PUBLIC_FILES.json in a public checkout")
-    parser.add_argument("--config", type=Path, default=CONFIG)
+    operation.add_argument("--refresh-manifest", type=Path, metavar="DIRECTORY", help="Refresh PUBLIC_FILES.json from the public checkout's configured destination paths")
+    parser.add_argument("--config", type=Path, default=CONFIG, help="Author-workspace selection used by --output")
     args = parser.parse_args()
-    result = verify(args.verify) if args.verify is not None else export(
-        ROOT, args.output, json.loads(args.config.read_text(encoding="utf-8")))
+    if args.verify is not None:
+        result = verify(args.verify)
+    elif args.refresh_manifest is not None:
+        result = refresh_manifest(args.refresh_manifest)
+    else:
+        result = export(ROOT, args.output, json.loads(args.config.read_text(encoding="utf-8")))
     print(json.dumps(result, indent=2))
 
 

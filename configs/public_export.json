@@ -8,7 +8,6 @@
     "CITATION.cff": "CITATION.cff",
     "CONTRIBUTING.md": "CONTRIBUTING.md",
     "DATA_LICENSE": "DATA_LICENSE",
-    "JAG-manuscript.code-workspace": "JAG-manuscript.code-workspace",
     "LICENSE": "LICENSE",
     "README.md": "README.md",
     "analysis/workflows/build_population_s1_signature_figure_native.py": "analysis/workflows/build_population_s1_signature_figure_native.py",

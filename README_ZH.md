@@ -1,14 +1,20 @@
 # Windowed CuSum：基于 Sentinel-1 时间序列的巴沙木人工林轮伐监测
 
-[![Python 3.12 tested](https://img.shields.io/badge/Python-3.12_tested-3776AB?logo=python&logoColor=white)](configs/requirements-reproduce.txt)
-[![Software version 1.0.0](https://img.shields.io/badge/Software-1.0.0-blue)](pyproject.toml)
-[![Public source checks](https://github.com/ottoKae/windowed_CUSUM_balsa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ottoKae/windowed_CUSUM_balsa/actions/workflows/ci.yml)
+<p align="center">
+  <a href="configs/requirements-reproduce.txt"><img src="https://img.shields.io/badge/Python-3.12_tested-3776AB?logo=python&amp;logoColor=white" alt="Python 3.12 tested"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Software-1.0.0-blue" alt="Software version 1.0.0"></a>
+  <a href="https://github.com/ottoKae/windowed_CUSUM_balsa/actions/workflows/ci.yml"><img src="https://github.com/ottoKae/windowed_CUSUM_balsa/actions/workflows/ci.yml/badge.svg?branch=main" alt="Public source checks"></a>
+</p>
 
-[![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-green)](LICENSE)
-[![Data license: CC BY-NC-SA 4.0](https://img.shields.io/badge/Data_license-CC_BY--NC--SA_4.0-green)](DATA_LICENSE)
-[![Data DOI: 10.5281/zenodo.24223182](https://zenodo.org/badge/DOI/10.5281/zenodo.24223182.svg)](https://doi.org/10.5281/zenodo.24223182)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code_license-MIT-green" alt="Code license: MIT"></a>
+  <a href="DATA_LICENSE"><img src="https://img.shields.io/badge/Data_license-CC_BY--NC--SA_4.0-green" alt="Data license: CC BY-NC-SA 4.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.24223182"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24223182.svg" alt="Data DOI: 10.5281/zenodo.24223182"></a>
+</p>
 
-[English](README.md) · [论文](manuscript_JAG/main.pdf) · [补充材料](manuscript_JAG/supplementary.pdf) · [数据集 V1.0.0](https://doi.org/10.5281/zenodo.24223182)
+<p align="center">
+  <a href="README.md">English</a> · <a href="manuscript_JAG/main.pdf">论文</a> · <a href="manuscript_JAG/supplementary.pdf">补充材料</a> · <a href="https://doi.org/10.5281/zenodo.24223182">数据集 V1.0.0</a>
+</p>
 
 ## 项目简介
 
