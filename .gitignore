@@ -22,6 +22,7 @@
 !/data/demo/
 !/data/schemas/
 !/dataset/package_docs/
+!/docs/assets/
 !/docs/third_party/
 !/manuscript_JAG/figure_sources/
 !/manuscript_JAG/figures/
@@ -109,6 +110,9 @@
 !/docs/PUBLIC_RELEASE.md
 !/docs/REPOSITORY_GUIDE.md
 !/docs/REPRODUCIBILITY.md
+!/docs/assets/figure02_workflow.png
+!/docs/assets/figure06_national_harvest_patterns.png
+!/docs/assets/figure07_stand_harvest_histories.png
 !/docs/third_party/CuSum_NRT_LICENSE.txt
 !/docs/third_party/els-cas-templates/PROVENANCE.txt
 !/docs/third_party/els-cas-templates/README
@@ -324,6 +328,7 @@
 !/tooling/release/build_sample_release.py
 !/tooling/release/export_public.py
 !/tooling/release/prepare_reviewer_materials.py
+!/tooling/release/render_readme_figures.py
 !/tooling/release/sample_workbook.py
 !/tooling/release/update_public_ignore.py
 !/tooling/release/verify_dataset_v1.py

@@ -55,11 +55,11 @@ def collect_files(root: Path, config: dict) -> dict[str, Path]:
 def privacy_findings(files: dict[str, Path], path_exemptions=(), approved_pdfs=None, approved_binaries=None) -> dict[str, list[str]]:
     findings = {}
     for name, path in files.items():
-        # Explicit upstream template archives/icons only; changing bytes requires
+        # Explicit template assets and figure previews; changing bytes requires
         # a new reviewed hash. Other binary files still fail the text scanner.
         if name in (approved_binaries or {}):
-            if path.suffix.lower() not in {'.zip', '.jpeg'} or approved_binaries[name] != hashlib.sha256(path.read_bytes()).hexdigest():
-                findings[name] = ['Third-party binary not approved at this content hash']
+            if path.suffix.lower() not in {'.zip', '.jpeg', '.png'} or approved_binaries[name] != hashlib.sha256(path.read_bytes()).hexdigest():
+                findings[name] = ['Binary not approved at this content hash']
             continue
         # Only the author's reviewed publication PDFs bypass the text scanner.
         if path.suffix.lower() == '.pdf':

@@ -82,6 +82,24 @@ def test_only_reviewed_pdf_bytes_are_exported_and_verified(tmp_path):
         module.export(tmp_path, tmp_path / 'dist/unreviewed', {'files': {'figure.pdf': 'figure.pdf'}})
 
 
+def test_only_reviewed_png_preview_bytes_are_exported(tmp_path):
+    name = 'docs/assets/figure02_workflow.png'
+    source = tmp_path / 'preview.png'
+    source.write_bytes((Path(__file__).resolve().parents[1] / name).read_bytes())
+    config = {'files': {name: 'preview.png', 'configs/public_export.json': 'config.json'},
+              'approved_binaries': {name: hashlib.sha256(source.read_bytes()).hexdigest()}}
+    (tmp_path / 'config.json').write_text(json.dumps(config), encoding='utf-8')
+    output = tmp_path / 'dist/public'
+    module.export(tmp_path, output, config)
+    assert (output / name).read_bytes() == source.read_bytes()
+    assert module.verify(output)['manifest_verified']
+    with pytest.raises(ValueError, match='unapproved binary'):
+        module.export(tmp_path, tmp_path / 'dist/unreviewed', {'files': {name: 'preview.png'}})
+    source.write_bytes(source.read_bytes() + b'changed')
+    with pytest.raises(ValueError, match='Binary not approved'):
+        module.export(tmp_path, tmp_path / 'dist/changed', config)
+
+
 def test_editable_binary_is_not_covered_by_pdf_approval(tmp_path):
     editable = tmp_path / 'layout.pptx'
     editable.write_bytes(b'PK\x03\x04\xff')

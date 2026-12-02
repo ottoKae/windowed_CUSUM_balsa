@@ -245,6 +245,10 @@
     "tests/test_benchmark_extension.py": "tests/test_benchmark_extension.py",
     "tests/test_public_entry_imports.py": "tests/test_public_entry_imports.py",
     "README_ZH.md": "README_ZH.md",
+    "docs/assets/figure02_workflow.png": "docs/assets/figure02_workflow.png",
+    "docs/assets/figure06_national_harvest_patterns.png": "docs/assets/figure06_national_harvest_patterns.png",
+    "docs/assets/figure07_stand_harvest_histories.png": "docs/assets/figure07_stand_harvest_histories.png",
+    "tooling/release/render_readme_figures.py": "tooling/release/render_readme_figures.py",
     "results/summary/national_canton_annual_reports.csv": "results/summary/national_canton_annual_reports.csv",
     "results/summary/national_canton_classes.csv": "results/summary/national_canton_classes.csv",
     "results/summary/national_canton_quarterly_reports.csv": "results/summary/national_canton_quarterly_reports.csv",
@@ -278,6 +282,9 @@
     "manuscript_JAG/supplementary.pdf": "b717bd0c00e711872bd40e392fccef3af06636c7dcb8f69f374bdbb7e2a61f75"
   },
   "approved_binaries": {
+    "docs/assets/figure02_workflow.png": "0f4d0b8e3efe87db7b2299211457ccee303abc37d31d07da76b07543df42c364",
+    "docs/assets/figure06_national_harvest_patterns.png": "80314f4470a67f033044c9fcb9baccd11a009b023a810cdf65bfbfc7a3d6b30c",
+    "docs/assets/figure07_stand_harvest_histories.png": "ed9e45e4a0cde871c027f7be9ba134f4eb296a591d21cf2296d8b58f5d8d489a",
     "docs/third_party/els-cas-templates/els-cas-templates-2.4.zip": "36d97da01c6bbd134f315bff6c3de553735e2550444a6ddd4f869ddc67a20757",
     "manuscript_JAG/thumbnails/cas-email.jpeg": "51cadbff5919f51f76f6f9238b18c9b5d512ea9234cb6d7fef7b53d9767fa845",
     "manuscript_JAG/thumbnails/cas-facebook.jpeg": "ee892a2efc41325af58c7aa5c9356249d68524e796ed2e2da391652a9d2e4294",

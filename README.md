@@ -1,12 +1,12 @@
 # Mapping rotational harvesting with windowed CuSum
 
-[??](README_ZH.md) ? [Paper](manuscript_JAG/main.pdf) ? [Supplement](manuscript_JAG/supplementary.pdf) ? [Data on Zenodo](https://doi.org/10.5281/zenodo.24223182)
+[中文](README_ZH.md) · [Paper](manuscript_JAG/main.pdf) · [Supplement](manuscript_JAG/supplementary.pdf) · [Data on Zenodo](https://doi.org/10.5281/zenodo.24223182)
 
 How can we follow repeated harvests in the same plantation when cloud cover interrupts optical observations? This repository accompanies *Mapping rotational harvesting from decadal Sentinel-1 time series with windowed CuSum: A case study of Ecuadorian balsa plantations*.
 
 The method follows fixed 30 m pixels through monthly radar observations. **Windowed CuSum** detects changes against a moving local context. **Temporal detection aggregation (TDA)** brings staggered pixel detections into stand-level reports. **Spatial timing partitioning (STP)** describes timing differences within a report without adding harvest events to the stand history.
 
-**Monthly Sentinel-1 VV ? pixel detections ? TDA stand reports ? STP timing groups**
+**Monthly Sentinel-1 VV → pixel detections → TDA stand reports → STP timing groups**
 
 ## Read, run, or reproduce
 
@@ -38,7 +38,7 @@ python scripts/run_current_pipeline.py --input-dir data/local/zenodo/dataset/tim
 python scripts/experiments/evaluate_reports.py --references data/local/zenodo/dataset/references/harvest_events.csv --reports current runs/reference-replay/tda_events.csv --draws data/local/zenodo/dataset/reproduction/bootstrap_draws.npy --output runs/reference-score
 ```
 
-The baseline uses VV, a 36-month context, a central 12-month decision interval, a 12-month stride and a permutation threshold of 0.025. The array calendar spans January 2016?June 2026; the reporting period is 2017?2025. Within each stand, one-to-one matching tests whether a report's first?last detection range overlaps the reference month ?1 month.
+The baseline uses VV, a 36-month context, a central 12-month decision interval, a 12-month stride and a permutation threshold of 0.025. The array calendar spans January 2016–June 2026; the reporting period is 2017–2025. Within each stand, one-to-one matching tests whether a report's first–last detection range overlaps the reference month ±1 month.
 
 | Reference evaluation | Expected result |
 |---|---:|
