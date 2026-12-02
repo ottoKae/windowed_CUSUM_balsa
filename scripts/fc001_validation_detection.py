@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parents[1]
-PIXELWISE = ROOT.parent / "windowed_CUSUM_pixelwise"
+PIXELWISE = ROOT / "archive/windowed_CUSUM_pixelwise_20261203"
 SOURCE = ROOT / "src"
 CACHE = ROOT / "data/local/paper_v1/polygon_pixels/cache"
 CONFIG = ROOT / "configs/benchmarks/legacy_w36.json"
@@ -212,6 +212,14 @@ def connect(run):
     return db
 
 
+def legacy_receipt_key(path):
+    # Frozen receipts retain their original absolute paths after archive relocation.
+    path = Path(path)
+    if path.is_relative_to(PIXELWISE):
+        return str(ROOT.parent / "windowed_CUSUM_pixelwise" / path.relative_to(PIXELWISE))
+    return str(path)
+
+
 def legacy_reuse(rows):
     """Reuse the old 456-plot transfer only when execution and inputs are proven.
 
@@ -226,14 +234,14 @@ def legacy_reuse(rows):
     input_receipt = json.loads(input_path.read_text(encoding="utf-8"))
     archive_path = SOURCE.parent / "archive_manifest.json"
     for path in (input_path, archive_path):
-        if receipt["inputs"].get(str(path)) != sha256(path):
+        if receipt["inputs"].get(legacy_receipt_key(path)) != sha256(path):
             raise ValueError(f"Legacy execution receipt no longer matches {path}")
     for relative in ("cusum_transfer/events.parquet", "cusum_transfer/pixel_status.parquet"):
         path = old / relative
-        if receipt["outputs"].get(str(path)) != sha256(path):
+        if receipt["outputs"].get(legacy_receipt_key(path)) != sha256(path):
             raise ValueError(f"Legacy execution output changed: {path}")
     for path in (CONFIG, old / "inputs/pixel_index.parquet"):
-        if input_receipt["outputs"].get(str(path)) != sha256(path):
+        if input_receipt["outputs"].get(legacy_receipt_key(path)) != sha256(path):
             raise ValueError(f"Legacy input changed: {path}")
     archived = json.loads(archive_path.read_text(encoding="utf-8"))["files"]
     hashes = {str(Path(item["archived"]).resolve()): item["sha256"] for item in archived}

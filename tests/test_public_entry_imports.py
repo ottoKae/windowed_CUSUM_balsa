@@ -1,5 +1,6 @@
 """Load experiment entries in isolated processes, without private data or old imports."""
 from pathlib import Path
+import importlib.util
 import json
 import os
 import subprocess
@@ -47,3 +48,26 @@ if hasattr(module, 'DETECTOR_CONFIG'):
                             capture_output=True, text=True, timeout=60,
                             env={k: v for k, v in os.environ.items() if k.upper() != "WINDIR"})
     assert result.returncode == 0, result.stderr
+
+
+def test_relocated_legacy_receipt_keeps_original_key_and_hash(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location("fc001_receipt_test", ROOT / "scripts/fc001_validation_detection.py")
+    entry = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(entry)
+    repository = tmp_path / "balsa"
+    original = tmp_path / "windowed_CUSUM_pixelwise"
+    relocated = repository / "archive/windowed_CUSUM_pixelwise_20261203"
+    original.mkdir()
+    payload = original / "events.parquet"
+    payload.write_bytes(b"synthetic frozen output")
+    receipt = json.dumps({str(payload): entry.sha256(payload)}).encode()
+    relocated.parent.mkdir(parents=True)
+    original.rename(relocated)
+    monkeypatch.setattr(entry, "ROOT", repository)
+    monkeypatch.setattr(entry, "PIXELWISE", relocated)
+
+    current = relocated / payload.name
+    assert json.loads(receipt)[entry.legacy_receipt_key(current)] == entry.sha256(current)
+    assert not original.exists()
+    for outside in (repository / "configs/detector.json", relocated.with_name(relocated.name + "_other") / payload.name):
+        assert entry.legacy_receipt_key(outside) == str(outside)

@@ -24,7 +24,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parents[1]
-PIXELWISE = ROOT.parent / "windowed_CUSUM_pixelwise"
+PIXELWISE = ROOT / "archive/windowed_CUSUM_pixelwise_20261203"
 ARCHIVE = ROOT / "src"
 CURRENT_SRC = ROOT / "src"
 INPUTS = ROOT / "runs/validation/existing_labels_w36_20260927_v1/inputs"

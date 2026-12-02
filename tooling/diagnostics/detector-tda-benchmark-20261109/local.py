@@ -18,7 +18,7 @@ from windowed_cusum.benchmarks.cusum_nrt_adapter import score_windows
 from windowed_cusum.evaluation.validation_closure import maximum_drop_events, classical_lower_cusum_events
 
 CACHE = ROOT / "runs/validation/pixel_b20_benchmark_window_20261004_v3"
-ARCHIVE = ROOT.parent / "windowed_CUSUM_pixelwise/archives/stand_workflow_20260914/src/lr_cusum"
+ARCHIVE = ROOT / "archive/windowed_CUSUM_pixelwise_20261203/archives/stand_workflow_20260914/src/lr_cusum"
 POLAR = ROOT / "runs/validation/balsa_results_ablation_20261101_v1/polarization"
 METHODS = ("maximum_drop_t125", "classical_cusum_k075_h3", "bocd_h24_d6_decrease",
            "nrt_b12_a6_tc98_raw", "nrt_b12_a6_tc98_decrease")

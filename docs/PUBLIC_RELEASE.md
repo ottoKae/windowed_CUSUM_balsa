@@ -75,6 +75,31 @@ before the final `--verify` check. Include the generated `.gitignore` and
 reviewing those assets. The author-workspace `--output` operation continues to
 use the original source mappings when preparing a new public snapshot.
 
+## Local historical inputs
+
+The author-side pixelwise archive now resides at
+`archive/windowed_CUSUM_pixelwise_20261203/` within this repository. The former
+sibling directory `../windowed_CUSUM_pixelwise/` is no longer required as a
+filesystem location. The archive is local only and is excluded from the public
+selection; cloning GitHub or downloading the published dataset does not supply
+all of these historical inputs.
+
+The FC001 legacy-reuse path in `scripts/fc001_validation_detection.py` reads
+the retained `runs/pixelwise_20260914_v1/inputs/` and `cusum_transfer/` records.
+Receipt keys retain their original absolute paths; the loader translates the
+relocated path for lookup while checking the bytes at the new location.
+This does not make the frozen receipts portable between machines.
+The detector comparison in
+`tooling/diagnostics/detector-tda-benchmark-20261109/local.py` also requires the
+retained `archives/stand_workflow_20260914/src/lr_cusum/` frozen sources and
+its other private experiment inputs.
+
+The retained archive contains required inputs, human-reference source evidence,
+and frozen source code. Obsolete plots, caches and experiment products have
+been removed, so historical manifests do not imply that every old output is
+still present. These research replay paths require the corresponding local
+inputs; the public synthetic demonstration does not require this archive.
+
 ## Manuscript and figures
 
 Read `manuscript_JAG/main.pdf` and `manuscript_JAG/supplementary.pdf` directly.
